@@ -1,25 +1,45 @@
-```
-#! /usr/bin/env bash
+config_files=("bashrc" "inputrc" "vimrc" "gitconfig" "gitignore" "gitmsg")
 
-config_files=(".bashrc" ".inputrc" ".vimrc")
+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 
 for f in ${config_files[*]}; do
-  dotfile="$HOME/$f"
+  # 支持可重入，先删除原来的软链接
+  dotfile="$HOME/.$f"
+  if [ -L "$dotfile" ]
+  then
+    echo "soft link $f exists, remove it"
+    rm -f "$dotfile"
+  fi
+
   if [ -f "$dotfile" ]
   then
-    echo "start to backup $f"
     mv "$dotfile" "$dotfile"_bak
   fi
 
-  if [ ! -L "$dotfile" ]
-  then
-    echo "soft link $f not exist, start to create"
-    current_path=$(pwd)
-    ln -s "$current_path/$f" "$dotfile"
-  fi
+  ln -s "$SCRIPT_DIR/$f" "$dotfile"
 done
+echo "create dotfile success"
 
-echo "start to activate dotfile"
+system_info=$(uname)
+wt_path="$LOCALAPPDATA/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json"
+
+echo "system_info is $system_info"
+if [[ "$system_info" =~ "CYGWIN" ]]; then
+  echo "current system is windows"
+  if [ -L "$wt_path" ]
+  then
+    echo "$wt_path exists, remove it"
+    rm -f "$wt_path"
+  fi
+
+  if [ -f "$wt_path" ]
+  then
+    mv "$wt_path" "$wt_path"_bak
+  fi
+
+  cp -f "$SCRIPT_DIR/wt_settings.json" "$wt_path"
+fi
+
 bind -f ~/.inputrc
-. ~/.bashrc
-```
+source ~/.bashrc
+echo "activate dotfiles success"
