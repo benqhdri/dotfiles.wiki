@@ -9,6 +9,16 @@ SwitchIME(dwLayout){
     SendMessage,0x50,0,HKL,%ctl%,A
 }
 
+^Space::Send ^{Shift}
+
+; audio funcs
+PrintScreen::Send {Volume_Down}
+Pause::Send {Volume_Up}
+
+g_LastCtrlKeyDownTime := 0
+g_AbortSendEsc := false
+g_ControlRepeatDetected := false
+
 ; map CapsLock and Shift+CapsLock to Esc
 +CapsLock::
 CapsLock::
@@ -16,8 +26,18 @@ CapsLock::
     SwitchIME(0x04090409) ; 退出到normal模式的时候，切换到英文输入
 return
 
-^Space::Send ^{Shift}
+; 切换进程时，使用hjkl
+#IfWinActive ahk_class MultitaskingViewFrame
+h::left
+j::down
+k::up
+l::right
+#IfWinActive
 
-; audio funcs
-PrintScreen::Send {Volume_Down}
-Pause::Send {Volume_Up}
+; 在clion中，使用hjkl
+#IfWinActive ahk_exe clion64.exe
+!h::Send {Left}
+!j::Send {Down}
+!k::Send {Up}
+!l::Send {Right}
+#IfWinActive
