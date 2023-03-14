@@ -2,27 +2,52 @@
   "$help": "https://aka.ms/terminal-documentation",
   "$schema": "https://aka.ms/terminal-profiles-schema",
   "actions": [
-    { "command": { "action": "moveFocus", "direction": "down" }, "keys": "alt+j" },
-    { "command": { "action": "moveFocus", "direction": "up" }, "keys": "alt+k" },
-    { "command": { "action": "moveFocus", "direction": "right" }, "keys": "alt+l" },
-    { "command": { "action": "moveFocus", "direction": "left" }, "keys": "alt+h" },
-    { "command": { "action": "moveFocus", "direction": "previous" }, "keys": "ctrl+tab" },
     { "command": { "action": "switchToTab", "index": 0 }, "keys": "alt+1" },
     { "command": { "action": "switchToTab", "index": 1 }, "keys": "alt+2" },
     { "command": { "action": "switchToTab", "index": 2 }, "keys": "alt+3" },
     { "command": { "action": "switchToTab", "index": 3 }, "keys": "alt+4" },
     { "command": { "action": "switchToTab", "index": 4 }, "keys": "alt+5" },
     { "command": { "action": "switchToTab", "index": 5 }, "keys": "alt+6" },
-    { "command": { "action": "splitPane", "split": "auto", "splitMode": "duplicate" }, "keys": "alt+shift+d" },
-    { "command": "closePane", "keys": "ctrl+shift+c" },
-    { "command": "find", "keys": "ctrl+shift+f" }
+    { "command": "duplicateTab", "keys": "ctrl+shift+n" },
+    { "command": "openTabRenamer", "keys": "alt+shift+r" },
+    { "command": "openTabColorPicker", "keys": "alt+shift+c" },
+    { "command": "closeTab", "keys": "ctrl+shift+c" },
+
+    { "command": { "action": "moveFocus", "direction": "down" }, "keys": "alt+j" },
+    { "command": { "action": "moveFocus", "direction": "up" }, "keys": "alt+k" },
+    { "command": { "action": "moveFocus", "direction": "right" }, "keys": "alt+l" },
+    { "command": { "action": "moveFocus", "direction": "left" }, "keys": "alt+h" },
+    { "command": { "action": "moveFocus", "direction": "nextInOrder" }, "keys": "ctrl+tab" },
+    { "command": { "action": "splitPane", "split": "auto", "splitMode": "duplicate" }, "keys": "alt+d" },
+    { "command": "closePane", "keys": "alt+shift+d" },
+    { "command": "toggleSplitOrientation", "keys": "alt+ctrl+l" },
+    { "command": { "action": "swapPane", "direction": "down" }, "keys": "ctrl+alt+down" },
+    { "command": { "action": "swapPane", "direction": "left" }, "keys": "ctrl+alt+left" },
+    { "command": { "action": "swapPane", "direction": "right" }, "keys": "ctrl+alt+right" },
+    { "command": { "action": "swapPane", "direction": "up" }, "keys": "ctrl+alt+up" },
+
+    { "name": "Activate Dotfiles", "command": {
+      "action": "multipleActions",
+      "actions": [
+        { "action": "sendInput", "input": "git clone https://s00574235:s%4018558239001@codehub-dg-y.huawei.com/s00574235/dotfiles.git\n" },
+        { "action": "sendInput", "input": "cd dotfiles && source run.sh\n" }
+      ]
+    }, "keys": "ctrl+f5"},
+
+    { "name": "Ftp get files", "command": {
+      "action": "multipleActions",
+      "actions": [
+        { "action": "sendInput", "input": "ftpget -u root -p root 120.63.24.6 " }
+      ]
+    }, "keys": "ctrl+f6"}
   ],
   "copyFormatting": "none",
   "copyOnSelect": true,
   "defaultProfile": "{3c259bc5-5c60-4dbb-b947-e354d5200f0e}",
   "experimental.detectURLs": false,
   "language": "en-US",
-  "launchMode": "default",
+  "launchMode": "maximized",
+  "firstWindowPreference": "persistedWindowLayout",
   "profiles": {
     "defaults": {},
     "list": [
@@ -30,12 +55,37 @@
         "commandline": "C:\\cygwin64\\bin\\bash.exe -i -l",
         "guid": "{3c259bc5-5c60-4dbb-b947-e354d5200f0e}",
         "hidden": false,
-        "name": "cygwin"
+        "name": "cygwin",
+        "colorScheme": "One Half Dark",
+        "backgroundImage": "C:\\Users\\s00574235\\Pictures\\cygwin.png",
+        "backgroundImageAlignment": "bottomRight",
+        "backgroundImageOpacity": 0.4,
+        "backgroundImageStretchMode": "none"
+      },
+      {
+        "commandline": "C:\\cygwin64\\bin\\bash.exe -i -l -c \"ssh cloud8\"",
+        "guid": "{9517ce7c-a5f5-11ed-9173-33956cfe8d5e}",
+        "hidden": false,
+        "name": "cloud8",
+        "colorScheme": "One Half Dark",
+        "backgroundImage": "C:\\Users\\s00574235\\Pictures\\tux.png",
+        "backgroundImageAlignment": "bottomRight",
+        "backgroundImageOpacity": 0.4,
+        "backgroundImageStretchMode": "none",
+        "tabColor": "#61AFEF"
+      },
+      {
+        "commandline": "C:\\cygwin64\\bin\\bash.exe -i -l -c \"ssh soho35\"",
+        "guid": "{9e2e5912-a5f6-11ed-af1b-d3611df79c31}",
+        "hidden": false,
+        "name": "soho35",
+        "colorScheme": "One Half Dark",
+        "tabColor": "#E5C07B"
       },
       {
         "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
         "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
-        "hidden": true,
+        "hidden": false,
         "name": "Windows PowerShell"
       },
       {
@@ -43,12 +93,6 @@
         "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
         "hidden": true,
         "name": "\u547d\u4ee4\u63d0\u793a\u7b26"
-      },
-      {
-        "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
-        "hidden": true,
-        "name": "Azure Cloud Shell",
-        "source": "Windows.Terminal.Azure"
       }
     ]
   },
