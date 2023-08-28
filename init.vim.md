@@ -1,8 +1,9 @@
 " Auto commands
 " autocmd TextChanged,TextChangedI *.* silent write
-autocmd TextChanged,TextChangedI *.* if expand('%') !~ '\.1$' | silent write | endif
+autocmd TextChanged,TextChangedI *.* if expand('%:e') != '1' && expand('%:e') != 'exe' | silent write | endif
 autocmd FileType python setlocal foldmethod=indent
 autocmd FileType json setlocal foldmethod=indent
+autocmd FileType nerdtree noremap <buffer> <C-f> <nop>
 
 let mapleader=" "                               " Set leader key to space
 set nofoldenable                                " No default folding
@@ -21,7 +22,7 @@ set softtabstop=4
 set ignorecase                                  " Ignore case
 set smartcase                                   " Search upper case
 
-set wildmode=longest,list              " Auto completion
+set wildmode=longest,list                       " Auto completion
 
 set timeout timeoutlen=1000 ttimeoutlen=100     " Fix slow O inserts
 set lazyredraw
@@ -39,9 +40,12 @@ nnoremap <C-g> :let @+=expand('%:p')<CR>:echo expand('%:p')<CR>
 set scrollback=100000                           " More terminal scroll back
 nnoremap R y$pa<CR>
 
+" Vim diff option
+set diffopt=vertical
+
 " Command mode mapping
-cnoremap <expr> <C-P> wildmenumode() ? "\<C-P>" : "\<Up>"
-cnoremap <expr> <C-N> wildmenumode() ? "\<C-N>" : "\<Down>"
+cnoremap <expr> <C-p> wildmenumode() ? "\<C-p>" : "\<Up>"
+cnoremap <expr> <C-n> wildmenumode() ? "\<C-n>" : "\<Down>"
 
 " Buffer operations
 nnoremap <C-p> :bp<CR>
@@ -91,6 +95,7 @@ Plug 'tpope/vim-fugitive'
 Plug 'airblade/vim-gitgutter'
 Plug 'ojroques/vim-oscyank', {'branch': 'main'}
 Plug 'preservim/tagbar'
+Plug 'mhartington/formatter.nvim'
 call plug#end()
 
 " nerdTree
@@ -98,6 +103,7 @@ nnoremap <tab> :TagbarClose<CR>:NERDTreeToggle<CR>
 nnoremap <C-f> :NERDTreeFind<CR>
 let NERDTreeMapOpenInTab='\t'
 let NERDTreeMapOpenInTabSilent='\T'
+let NERDTreeMapJumpParent='h'
 let NERDTreeChDirMode=2 " change the working directory
 
 " Tagbar
@@ -107,8 +113,8 @@ let tagbar_map_previewwin='\p'
 let tagbar_map_jump='P'
 let g:tagbar_autofocus = 1
 let g:tagbar_position = 'topleft vertical'
-nnoremap ]] :call tagbar#jumpToNearbyTag(1, 'nearest')<CR>
-nnoremap [[ :call tagbar#jumpToNearbyTag(-1, 'nearest')<CR>
+nnoremap ]w :call tagbar#jumpToNearbyTag(1, 'nearest')<CR>
+nnoremap [w :call tagbar#jumpToNearbyTag(-1, 'nearest')<CR>
 
 nnoremap <leader>f <cmd>Telescope find_files<cr>
 " nnoremap <leader>g <cmd>Telescope live_grep<cr>
@@ -140,6 +146,5 @@ require('telescope').setup({
   },
 })
 require("telescope").load_extension("live_grep_args")
-
 EOF
 
