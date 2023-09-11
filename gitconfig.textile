@@ -68,13 +68,3 @@
 	default = simple
 	# Make `git push` push relevant annotated tags when pushing branches out.
 	followTags = true
-
-# URL shorthands
-[url "ssh://git@szv-y.codehub.huawei.com:2222/"]
-	insteadOf = "codehub:"
-[url "ssh://git@szv-y.codehub.huawei.com:2222/galios/SWM/"]
-	insteadOf = "swm:"
-[url "ssh://git@szv-y.codehub.huawei.com:2222/s00574235/"]
-	insteadOf = "s:"
-[url "ssh://git@lfg-y.codehub.huawei.com:2222/DCP_DCPPlatform_YunShan/"]
-	insteadOf = "yunshan:"
