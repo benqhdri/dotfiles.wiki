@@ -1,11 +1,9 @@
 [user]
 	name = s00574235
 	email = shenyifeng1@huawei.com
-[include]
-	path = C:/cygwin64/home/s00574235/.git-mm/gitconfig
 [http]
     # Avoid CA problems, not safe
-    sslverify = false
+    sslVerify = false
 
 [alias]
 	# List aliases.
@@ -25,7 +23,7 @@
 	whoami = config user.email
 
 [core]
-	editor = vim
+	editor = nvim
 	# Use custom `.gitignore` and `.gitattributes`.
 	excludesfile = ~/.gitignore
 	attributesfile = ~/.gitattributes
@@ -38,6 +36,7 @@
 	# Speed up commands involving untracked files such as `git status`.
 	# https://git-scm.com/docs/git-update-index#_untracked_cache
 	untrackedCache = true
+	quotepath = false
 
 [commit]
 	template = ~/.gitmsg
