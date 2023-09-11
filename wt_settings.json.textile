@@ -123,16 +123,13 @@
             {
                 "commandline": "wsl ~",
                 "guid": "{3c259bc5-5c60-4dbb-b947-e354d5200f0e}",
-                "icon": "C:\\Users\\s00574235\\Pictures\\ubuntu.png",
-                "backgroundImage": "C:\\Users\\s00574235\\Pictures\\cygwin.png",
                 "tabColor": "#555753"
             },
             {
                 "commandline": "ssh cloud8",
                 "guid": "{9e2e5912-a5f6-11ed-af1b-d3611df79c31}",
                 "name": "cloud8",
-                "tabColor": "#3465A4",
-                "backgroundImage": "C:\\Users\\s00574235\\Pictures\\tux.png"
+                "tabColor": "#3465A4"
             },
             {
                 "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
