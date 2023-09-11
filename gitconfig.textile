@@ -1,6 +1,6 @@
 [user]
-	name = s00574235
-	email = shenyifeng1@huawei.com
+	name = nigo
+	email = nigo223@outlook.com
 [http]
     # Avoid CA problems, not safe
     sslVerify = false
