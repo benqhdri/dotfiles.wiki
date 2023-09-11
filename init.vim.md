@@ -1,9 +1,8 @@
 " Auto commands
 " autocmd TextChanged,TextChangedI *.* silent write
 autocmd TextChanged,TextChangedI *.* if expand('%:e') != '1' && expand('%:e') != 'exe' | silent write | endif
-autocmd FileType python setlocal foldmethod=indent
-autocmd FileType json setlocal foldmethod=indent
 autocmd FileType nerdtree noremap <buffer> <C-f> <nop>
+autocmd FileType gitcommit,gitrebase,gitconfig set bufhidden=delete
 
 let mapleader=" "                               " Set leader key to space
 set nofoldenable                                " No default folding
@@ -18,6 +17,7 @@ set expandtab                                   " Change tab to space
 set tabstop=4
 set shiftwidth=4
 set softtabstop=4
+set foldmethod=indent
 
 set ignorecase                                  " Ignore case
 set smartcase                                   " Search upper case
@@ -30,7 +30,7 @@ set history=8192                                " More history
 set laststatus=2                                " Always show status line
 set hidden                                      " Allow switching buffers without save
 set clipboard=unnamed                           " Set vim to use system clipboard
-set fileencodings=utf-8,gb18030
+set fileencodings=utf-8,gb18030                 " Support gbk format
 
 " Not override the register when paste with viual mode
 xnoremap p pgvy
@@ -78,7 +78,8 @@ inoremap <silent><Esc> <Esc>:nohlsearch<CR><Esc>
 com! FormatJSON %!python -m json.tool
 com! FormatPy %!python3 -m black - -q
 
-" Support local setting
+" Local variables
+let $WORK_DIR=getcwd()
 let $LOCALFILE=expand("~/.vimrc_local")
 if filereadable($LOCALFILE)
     source $LOCALFILE
@@ -96,9 +97,12 @@ Plug 'airblade/vim-gitgutter'
 Plug 'ojroques/vim-oscyank', {'branch': 'main'}
 Plug 'preservim/tagbar'
 Plug 'mhartington/formatter.nvim'
+Plug 'junegunn/vim-easy-align'
+Plug 'rust-lang/rust.vim'
 call plug#end()
 
-" nerdTree
+" NERDTree
+nnoremap <C-i> <C-i>
 nnoremap <tab> :TagbarClose<CR>:NERDTreeToggle<CR>
 nnoremap <C-f> :NERDTreeFind<CR>
 let NERDTreeMapOpenInTab='\t'
@@ -106,8 +110,19 @@ let NERDTreeMapOpenInTabSilent='\T'
 let NERDTreeMapJumpParent='h'
 let NERDTreeChDirMode=2 " change the working directory
 
+" Lightline
+let g:lightline = {
+      \ 'active': {
+      \   'left': [ [ 'mode', 'paste' ],
+      \             [ 'gitbranch', 'readonly', 'filename', 'modified' ] ]
+      \ },
+      \ 'component_function': {
+      \   'gitbranch': 'FugitiveHead'
+      \ },
+      \ }
+
 " Tagbar
-nnoremap t :TagbarToggle<CR>
+nnoremap t :NERDTreeClose<CR>:TagbarToggle<CR>
 let tagbar_map_togglepause='\t'
 let tagbar_map_previewwin='\p'
 let tagbar_map_jump='P'
@@ -116,27 +131,31 @@ let g:tagbar_position = 'topleft vertical'
 nnoremap ]w :call tagbar#jumpToNearbyTag(1, 'nearest')<CR>
 nnoremap [w :call tagbar#jumpToNearbyTag(-1, 'nearest')<CR>
 
+" Telescope
 nnoremap <leader>f <cmd>Telescope find_files<cr>
-" nnoremap <leader>g <cmd>Telescope live_grep<cr>
-nnoremap <leader>w :execute 'Telescope live_grep default_text=' . expand('<cword>')<cr>
+nnoremap <leader>s <cmd>Telescope live_grep<cr>
+nnoremap <leader>w <cmd>Telescope grep_string<cr>
 nnoremap <leader>d <cmd>Telescope buffers<cr>
 nnoremap <leader>h <cmd>Telescope help_tags<cr>
 
-" yank operator
+" OSCYank
 nmap <leader>y <Plug>OSCYankOperator
 nmap <leader>yy <leader>y_
 nmap <leader>Y <leader>y$
 vmap <leader>y <Plug>OSCYankVisual
 
-colorscheme gruvbox
+" EasyAlign
+xmap ga <Plug>(EasyAlign)
+nmap ga <Plug>(EasyAlign)
 
-" gitgutter
+" Git gutter
 nmap ( <Plug>(GitGutterPrevHunk)
 nmap ) <Plug>(GitGutterNextHunk)
 nmap <Leader>u <Plug>(GitGutterUndoHunk)
 nmap <Leader>v <Plug>(GitGutterPreviewHunk)
 nnoremap <leader>b <cmd>Git blame<cr>
 
+colorscheme gruvbox
 " lua configuration
 lua << EOF
 require('telescope').setup({
