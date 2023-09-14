@@ -1,3 +1,5 @@
-curl -s https://gitee.com/oschina/repo/raw/fork_flow/repo-py3 > repo
-chmod a+x repo
-sudo mv repo /usr/local/bin/
+mkdir OpenHarmony
+cd OpenHarmony
+repo init -u https://gitee.com/OpenHarmony/manifest.git -b master --no-repo-verify
+repo sync -c
+repo forall -c 'git lfs pull'
