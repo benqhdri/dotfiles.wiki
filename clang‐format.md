@@ -1,123 +1,26 @@
-# BasedOnStyle:  Google
-
-Language: Cpp
-
-SortIncludes: false
-
-AccessModifierOffset: -1
-
-ConstructorInitializerIndentWidth: 4
-
-AlignEscapedNewlinesLeft: true
-
-AlignTrailingComments: true
-
-AllowShortBlocksOnASingleLine: false
-
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 120
+AccessModifierOffset: -4
+AlignEscapedNewlines: DontAlign
+AlignOperands: false
+AlignTrailingComments: false
+AllowAllConstructorInitializersOnNextLine: true
 AllowShortFunctionsOnASingleLine: false
-
-# AllowAllParametersOfDeclarationOnNextLine: true
-
-AllowShortIfStatementsOnASingleLine: false
-
-AllowShortCaseLabelsOnASingleLine: false
-
-AllowShortLoopsOnASingleLine: false
-
 AlwaysBreakTemplateDeclarations: true
-
-BinPackArguments: false
-
-AlwaysBreakBeforeMultilineStrings: false
-
-BreakBeforeBinaryOperators: NonAssignment
-
-BreakBeforeTernaryOperators: true
-
-BreakConstructorInitializersBeforeComma: false
-
-BinPackParameters: true
-
-ColumnLimit:    200
-
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true
+  SplitEmptyFunction: true
+BreakConstructorInitializers: BeforeColon
 ConstructorInitializerAllOnOneLineOrOnePerLine: true
-
-DerivePointerBinding: true
-
-ExperimentalAutoDetectBinPacking: false
-
+FixNamespaceComments: false
 IndentCaseLabels: true
-
 MaxEmptyLinesToKeep: 1
-
-NamespaceIndentation: None
-
-ObjCSpaceBeforeProtocolList: false
-
-PenaltyBreakBeforeFirstCallParameter: 1
-
-PenaltyBreakComment: 200
-
-PenaltyBreakString: 1000
-
-PenaltyBreakFirstLessLess: 120
-
-PenaltyExcessCharacter: 1000000
-
-PenaltyReturnTypeOnItsOwnLine: 200
-
-AlwaysBreakAfterDefinitionReturnType: None
-
-AlwaysBreakAfterReturnType: None
-
-PointerBindsToType: true
-
-Cpp11BracedListStyle: true
-
-Standard:        Auto
-
-IndentWidth:     4
-
-TabWidth:        4
-
-UseTab:          Never
-
-BreakBeforeBraces: Attach
-
-IndentFunctionDeclarationAfterType: true
-
-SpacesInParentheses: false
-
-SpacesInAngles: false
-
-SpaceInEmptyParentheses: false
-
-SpacesInCStyleCastParentheses: false
-
-SpaceAfterControlStatementKeyword: true
-
-SpaceBeforeAssignmentOperators: true
-
-SpacesBeforeTrailingComments: 2
-
-ContinuationIndentWidth: 4
-
-CommentPragmas:  '^lint'
-
-MacroBlockBegin: "</span>
-
-^ *PROG *$|</span>
-
-CATCH_ALL_ERROR.*$"
-
-MacroBlockEnd: "</span>
-
-^ *END_PROG *$|</span>
-
-END_CATCH_ERROR$"
-
-AlignAfterOpenBracket: DontAlign
-
-AlignConsecutiveAssignments: false
-
-AlignConsecutiveDeclarations: false
+IncludeBlocks: Regroup
+IncludeIsMainRegex: '(_test)?$'
+IncludeCategories:
+  - Regex:            '^<'
+    Priority:         1
+  - Regex:            '.*'
+    Priority:         2
